@@ -29,9 +29,10 @@ const RELOJ = {
 
   // La carta que le entregas a las doce. Cada texto entre comillas es un párrafo.
   carta: [
-    "Llegué. Me tomó todo el 2026, pero llegué.",
-    "Pude mandarte un «feliz año» como todo el mundo. Preferí venir remando, para que vieras desde lejos cuánto te quiero.",
-    "Si algún día del 2027 te falta luz, avísame. Ya me sé el camino."
+    "A la Candelaria yo solo iba a dejar una casaca. Era para tu hermana Maribel.",
+    "Y ahí estabas tú, bailando tinkus. Tinku quiere decir «encuentro». Eso fue.",
+    "Hablamos de manhwas, animes, doramas y libros, y resultó que nos gustaba lo mismo. Fue como encontrar a esa persona que siempre esperabas conocer.",
+    "Si algún día del 2027 tienes frío, avísame. Esta vez la casaca es para ti."
   ],
   despedida: "Te quiero mucho,",
 
@@ -40,9 +41,12 @@ const RELOJ = {
   frases: [
     "Esa lucecita del fondo soy yo. Vengo remando hacia ti.",
     "Mira el reloj: una manecilla lleva un corazón y la otra, el hueco donde cabe. A las doce se juntan.",
+    "Una vez fui a dejar una casaca y te conocí. Mírame ahora: remando de noche.",
     "Toca el cielo y suelta un farolito. Me sirve para no perderme.",
+    "Los protagonistas de anime llegan corriendo. Yo llego remando.",
     "Mi corazón va a latir unas {latidos} veces antes de las doce. Casi todas por ti. Las demás, por remar.",
     "En Seúl ya es 1 de enero, {seul}. Allá empezaron el año sin ti. Yo no pienso hacerlo.",
+    "Si esto fuera un dorama, aquí empezaría a llover. Mejor que no: vengo en balsa.",
     "Pude venir en lancha. Pero así me da más tiempo de pensar en ti.",
     "Al 2026 le quedan {minutos} minutos. Gracias por todos los que me regalaste.",
     "La luz de la Luna tarda 1.3 segundos en llegar hasta ti. Yo tardo más, pero traigo una carta.",
@@ -67,7 +71,7 @@ const RELOJ = {
   foto: "",
 
   // El mensaje que ella te puede mandar por WhatsApp al terminar la carta.
-  mensaje: "Llegaste a las doce en punto, Renato. ¡Feliz 2027! 💛",
+  mensaje: "¡Feliz 2027, Renato! ¿Y mi casaca? 💛",
 
   // Tu número con código de país, sin + ni espacios (opcional). Si lo dejas
   // vacío, ella elige tu chat. Ojo: si subes tu número, cualquiera podrá verlo.
@@ -5130,7 +5134,7 @@ const Fuego = (() => {
 
 
 /* ───────── La hora de verdad ───────── */
-const META = new Date(2027, 0, 1).getTime(), ENSAYO = /ensayo/i.test(location.search + location.hash); let desfase = 0;
+const META = new Date(2027, 0, 1).getTime(), ENSAYO = /ensayo/i.test(location.search + location.hash), ADELANTO = /adelanto/i.test(location.search + location.hash); let desfase = ADELANTO ? META - Date.now() + 100 : 0;
 function ahora() { return Date.now() + desfase; }
 const faltan = () => (META - ahora()) / 1000;
 const limpia = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), num = n => Math.round(n).toLocaleString('es-PE'), nombre = RELOJ.nombre.trim() || 'Ana';
@@ -5160,7 +5164,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && es
 
 /* ───────── La historia ───────── */
 function abre() {
-  Sonido.inicia(); Sonido.agua(); noDuermas(); $('#mudo').hidden = false; $('#puerta').hidden = $('#nota').hidden = boton.hidden = true; if (ENSAYO && faltan() > 70) desfase = META - Date.now() - 70000; Sonido.enciende(); if (hay3D) anima(1.6, k => prendeMuelle(k), E.sale);
+  Sonido.inicia(); Sonido.agua(); noDuermas(); $('#mudo').hidden = false; $('#puerta').hidden = $('#nota').hidden = boton.hidden = true; if (ADELANTO) desfase = META - Date.now() + 50; else if (ENSAYO && faltan() > 70) desfase = META - Date.now() - 70000; Sonido.enciende(); if (hay3D) anima(1.6, k => prendeMuelle(k), E.sale);
   const f = faltan(); if (f <= 0) return llega(); estado = 'espera'; previo = f; if (f > 62) Sonido.pon('lago', { fundido: 2, enPunto: true }); proxima = U.t.value + 1.1; iF = 0;
 }
 function ultimoMinuto() { estado = 'final'; Sonido.pon('minuto', { fundido: 1.2, vol: 1, desde: 60 - faltan() }); }
